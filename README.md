@@ -135,3 +135,11 @@ Not affiliated with Spotify
 ---
 
 Made with ❤️ by @corinthians
+
+## Initial HTML and ad review
+
+`npm run build` runs the React build and then `client/scripts/prerender.cjs`. The script renders the actual App components into `build/index.html`; the browser hydrates that markup. The guide, form, and curated examples are readable before JavaScript runs. Development mode still uses the normal React dev server. Change help content in `InfoSection.js`, not in a duplicate HTML file.
+
+The guide includes measured profile and earlier banner reference images, source links, a check date, and explanations of cropping, dimensions, duplicate renditions, and missing results. The examples are fixed references, not claims about current artist artwork.
+
+The global AdSense loader has been removed. Account verification metadata and `ads.txt` remain; no screens currently request Google ads from application code. This avoids automatic ads on loading, error, and legal/privacy views. AdSense dashboard settings have not been changed or verified. Before enabling ads again, review placements on content-bearing pages and check Google's current requirements. These changes do not guarantee approval. Deploy the production build and inspect the live site before submitting a new review.

@@ -9,16 +9,22 @@ import Privacy from './components/Privacy';
 import config from './config';
 
 function App() {
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem('theme') ||
-        (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    } catch { return 'dark'; }
-  });
+  // Keep the server and first client render identical; restore preference after hydration.
+  const [theme, setTheme] = useState('dark');
+  const [themeReady, setThemeReady] = useState(false);
   useEffect(() => {
+    try {
+      const saved = localStorage.getItem('theme');
+      setTheme(saved === 'light' || saved === 'dark' ? saved :
+        (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    } catch {}
+    setThemeReady(true);
+  }, []);
+  useEffect(() => {
+    if (!themeReady) return;
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem('theme', theme); } catch {}
-  }, [theme]);
+  }, [theme, themeReady]);
   const themeToggle = (
     <button className="theme-switch" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>

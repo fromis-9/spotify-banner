@@ -49,6 +49,51 @@ function InfoSection() {
           into one result, keeping the largest available version found. if a separate
           banner isn't found, the result says so instead of substituting a profile photo.</p>
       </section>
+      <section className="guide-section" aria-labelledby="example-title">
+        <h2 id="example-title">reading an artwork result</h2>
+        <p className="info-content">these Taylor Swift reference images show why a profile photo
+          and a banner are separate downloads. the profile photo was checked on 25 September 2026;
+          the banner is an earlier example from this project. they are not a live preview of her current page.</p>
+        <figure className="artwork-example">
+          <img src="/examples/taylor-swift-profile.jpg" width="640" height="640" loading="lazy"
+            alt="Taylor Swift seated beside a piano, with the square composition preserved" />
+          <figcaption><strong>profile photo · 640 × 640 pixels</strong>
+            <p>the downloaded image is square. a circular avatar hides its corners; saving the
+              underlying file preserves those parts of the photo. displaying it larger does not add detail.</p>
+          </figcaption>
+        </figure>
+        <figure className="artwork-example artwork-example-wide">
+          <img src="/examples/taylor-swift-banner.jpg" width="1493" height="640" loading="lazy"
+            alt="Earlier Taylor Swift artist banner, a wide monochrome photograph" />
+          <figcaption><strong>artist banner · 1493 × 640 pixels</strong>
+            <p>this file is wider than the profile photo and uses a different photograph.
+              its shape is about 2.33:1, not 16:9. keep its proportions when resizing; forcing it
+              into a square would require cropping or stretching.</p>
+          </figcaption>
+        </figure>
+        <p className="example-sources">sources: <a href="https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02" target="_blank" rel="noopener noreferrer">Taylor Swift on Spotify</a>,{' '}
+          <a href="https://i.scdn.co/image/ab6761610000e5eb12184bdd29403de54cb9d9c7" target="_blank" rel="noopener noreferrer">profile image</a>,{' '}
+          <a href="https://image-cdn-ak.spotifycdn.com/image/ab67618600000194632d765bdc111e40acbfab19" target="_blank" rel="noopener noreferrer">earlier banner image</a>.
+          images belong to their respective rights holders; downloading them does not grant permission to republish them.</p>
+        <h3 className="guide-subtitle">when the result looks different</h3>
+        <ul className="info-content">
+          <li><strong>one photo, no banner:</strong> there may be no separate banner exposed,
+            or the banner lookup may have failed. read the result notice; a portrait is not a substitute banner.</li>
+          <li><strong>two sizes of one portrait:</strong> a 320 × 320 and a 640 × 640 version
+            can represent the same photo. the tool keeps the largest matching version it finds,
+            rather than listing both as different images.</li>
+          <li><strong>different crops or overlays:</strong> Spotify can frame a photo differently
+            and add gradients or text. the downloaded file does not include that page layout.</li>
+          <li><strong>an older image:</strong> cached results can remain for up to six hours.
+            compare the source page, then try again later if its artwork has changed.</li>
+        </ul>
+        <h3 className="guide-subtitle">choosing a download</h3>
+        <p className="info-content">use download for one image, or download all images (.zip)
+          when a result contains more than one. the ZIP contains only that result's images;
+          a playlist link does not fetch every track's cover. copy image link uses the original
+          Spotify image address instead of this site's temporary download file. neither link is
+          a guarantee of permanent availability, so save a local copy if you need it later.</p>
+      </section>
       <section className="guide-section faq" aria-labelledby="faq-title">
         <h2 id="faq-title">questions & troubleshooting</h2>
         <details><summary>why can't it find an artist banner?</summary>
@@ -79,7 +124,7 @@ function InfoSection() {
             if an artist or playlist has just changed its artwork, check again later.</p></details>
         <details><summary>does a playlist link download every song's artwork?</summary>
           <p>it retrieves the playlist's own cover. to get an individual release's artwork,
-            paste its track or album link separately. batch downloads aren't included.</p></details>
+            paste its track or album link separately. bulk-link extraction isn't included.</p></details>
       </section>
     </section>
   );

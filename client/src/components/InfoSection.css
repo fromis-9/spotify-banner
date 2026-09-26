@@ -24,3 +24,14 @@
 @media (max-width: 480px) {
   .version-guide { grid-template-columns: 1fr; gap: 12px; }
 }
+
+.artwork-example { margin: 24px 0; }
+.artwork-example img { display: block; width: 100%; max-width: 280px; height: auto; border: 1px solid var(--border); }
+.artwork-example-wide img { max-width: 100%; }
+.artwork-example figcaption { margin-top: 12px; font-size: .875rem; color: var(--muted); }
+.artwork-example figcaption strong { color: var(--text); font-weight: 600; }
+.artwork-example figcaption p { margin: 6px 0 0; }
+.example-sources { color: var(--muted); font-size: .8125rem; }
+.example-sources a { text-decoration: underline; text-underline-offset: 3px; }
+.guide-subtitle { font-size: .95rem; font-weight: 600; margin: 24px 0 10px; }
+.no-script-notice { max-width: 660px; margin: 20px auto 0; padding: 0 28px; color: var(--muted); }
