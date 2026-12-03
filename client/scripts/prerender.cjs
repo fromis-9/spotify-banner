@@ -28,7 +28,7 @@ const pages = [
   ['/maker', 'banner and profile picture maker | spotifybanner', 'banner and profile picture maker'],
   ['/privacy', 'Privacy | spotifybanner', 'privacy questions'],
   ['/legal', 'Legal and image permissions | spotifybanner', 'image permissions'],
-  ['/guides/artwork-crops', 'Framing artwork for a banner and avatar | spotifybanner', 'Start with the square']
+  ['/guides/artwork-crops', 'Framing artwork for a banner and avatar | spotifybanner', 'start with the square']
 ];
 for (const [page, title, expected] of pages) {
   const markup = renderToString(React.createElement(App, { page }));

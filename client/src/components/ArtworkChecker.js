@@ -1,25 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const demo = { url: '/examples/ridgeline.png', name: 'Ridgeline', width: 1200, height: 800 };
+const demo = { url: '/examples/ridgeline.png', name: 'ridgeline', width: 1200, height: 800 };
 const presets = [
-  { label: 'banner', name: 'Banner', width: 2660, height: 1140, placement: 'The wide image at the top of your artist page on a computer.' },
-  { label: 'avatar', name: 'Profile picture', width: 750, height: 750, placement: 'The artist photo listeners see on your mobile profile and in search.' }
+  { label: 'banner', name: 'banner', width: 2660, height: 1140, placement: 'the wide image at the top of your artist page on a computer.' },
+  { label: 'avatar', name: 'profile picture', width: 750, height: 750, placement: 'the artist photo listeners see on your mobile profile and in search.' }
 ];
 const guidelines = 'https://support.spotify.com/dm/artists/article/artist-image-guidelines/';
 const placements = 'https://support.spotify.com/gm/artists/article/managing-your-artist-images-on-spotify/';
 
 export function CropGuide() {
   return <article className="crop-guide">
-    <h1>Framing one image for a banner and an avatar</h1>
-    <p>In Ridgeline, our original 1200 × 800 illustration, the sun sits three quarters of the way across the frame. It gives us a fixed point for comparing two crops.</p>
-    <img src={demo.url} width="1200" height="800" alt="A pale orange sun above layered green hills, toward the right of the frame" />
-    <h2>Start with the square</h2>
-    <p>A centered 800 × 800 crop starts at column 200 and ends at column 999. The sun fits inside the square, but its top-right edge is close to the circular mask. Move the horizontal framing to 100% to start at column 400. The sun now sits closer to the middle of the avatar. The PNG export keeps the square corners so you can use the same file in a square layout.</p>
-    <h2>Then check the wide header</h2>
-    <p>A 7:3 crop uses the full width and about 514 of the 800 rows. Centering it removes about 143 rows from each edge. Moving the vertical framing all the way down starts the crop near row 286 and cuts through the sun. Move it back up until the full disk and enough sky are visible.</p>
-    <p>Spotify uses the avatar at the top of the mobile artist profile and beside the artist’s name in search. The circle preview helps you check a tight crop. For the examples above, use 1× zoom and the fine positioning controls. The desktop and web profiles use the wide header, which also appears in Now Playing on smart TVs. Actual framing varies by surface. <a href={placements}>Where Spotify displays each image</a></p>
-    <p>The maker exports the square at 750 × 750 pixels and the header at 2660 × 1140 pixels. In this example, the banner crop needs enlargement to reach that size. For sharper edges, start with a larger original. Upload only images you have rights to use. Spotify asks artists to avoid text, ads, busy backgrounds and release or tour promotions. <a href={guidelines}>Spotify’s artist image guidelines</a></p>
-    <p><a href="/maker">Try both crops in the artwork checker</a></p>
+    <h1>framing one image for a banner and an avatar</h1>
+    <p>in ridgeline, our original 1200 × 800 illustration, the sun sits three quarters of the way across the frame. it gives us a fixed point for comparing two crops.</p>
+    <img src={demo.url} width="1200" height="800" alt="a pale orange sun above layered green hills, toward the right of the frame" />
+    <h2>start with the square</h2>
+    <p>a centered 800 × 800 crop starts at column 200 and ends at column 999. the sun fits inside the square, but its top-right edge is close to the circular mask. move the horizontal framing to 100% to start at column 400. the sun now sits closer to the middle of the avatar. the png export keeps the square corners so you can use the same file in a square layout.</p>
+    <h2>then check the wide header</h2>
+    <p>a 7:3 crop uses the full width and about 514 of the 800 rows. centering it removes about 143 rows from each edge. moving the vertical framing all the way down starts the crop near row 286 and cuts through the sun. move it back up until the full disk and enough sky are visible.</p>
+    <p>spotify uses the avatar at the top of the mobile artist profile and beside the artist’s name in search. the circle preview helps you check a tight crop. for the examples above, use 1× zoom and the sliders under “move crop with sliders”. the desktop and web profiles use the wide header, which also appears in now playing on smart tvs. actual framing varies by surface. <a href={placements}>where spotify displays each image</a></p>
+    <p>the maker exports the square at 750 × 750 pixels and the header at 2660 × 1140 pixels. in this example, the banner crop needs enlargement to reach that size. for sharper edges, start with a larger original. upload only images you have rights to use. spotify asks artists to avoid text, ads, busy backgrounds and release or tour promotions. <a href={guidelines}>spotify’s artist image guidelines</a></p>
+    <p><a href="/maker">try both crops in the artwork checker</a></p>
   </article>;
 }
 
@@ -39,7 +39,7 @@ function CropEditor({ preset, active }) {
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => { setSource({url, name:file.name, width:img.naturalWidth, height:img.naturalHeight, bytes:file.size}); setError(''); };
-    img.onerror = () => setError('This image could not be opened. Choose a JPEG, PNG, GIF, or WebP file.');
+    img.onerror = () => setError('this image could not be opened. choose a jpeg, png, gif, or webp file.');
     img.src = url;
     return () => { img.onload = img.onerror = null; URL.revokeObjectURL(url); };
   },[file]);
@@ -70,14 +70,14 @@ function CropEditor({ preset, active }) {
   }
   function exportCrop() {
     const img = preview.current;
-    if (!img.complete || !img.naturalWidth) { setError('Wait for the image to load, then try again.'); return; }
+    if (!img.complete || !img.naturalWidth) { setError('wait for the image to load, then try again.'); return; }
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
     canvas.getContext('2d').drawImage(img,(source.width-w)*x/100,(source.height-h)*y/100,w,h,0,0,canvas.width,canvas.height);
     canvas.toBlob(blob => {
-      if (!blob) { setError('The browser could not export this image. Try a smaller file.'); return; }
-      if (blob.size > 20000000) { setError('The PNG exceeds Spotify’s 20 MB limit. Choose a simpler image.'); return; }
+      if (!blob) { setError('the browser could not export this image. try a smaller file.'); return; }
+      if (blob.size > 20000000) { setError('the png exceeds spotify’s 20 megabyte limit. choose a simpler image.'); return; }
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = source.name.replace(/\.[^.]+$/,'') + '-' + label + '.png'; a.click();
@@ -87,11 +87,11 @@ function CropEditor({ preset, active }) {
   return <div hidden={!active} className="crop-editor">
     <p className="form-hint">{placement}</p>
     <label className="crop-file device-toggle">
-      <span>{file ? 'choose another ' : 'choose a '}{name.toLowerCase()}</span>
+      <span>{file ? 'choose another ' : 'choose a '}{name}</span>
       <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" onChange={changeFile}/>
     </label>
     {error && <p role="alert">{error}</p>}
-    {label === 'avatar' && <div className="device-selector crop-mask" role="group" aria-label="Preview shape">
+    {label === 'avatar' && <div className="device-selector crop-mask" role="group" aria-label="preview shape">
       <button type="button" className={'device-toggle'+(!round?' active':'')} aria-pressed={!round} onClick={()=>setRound(false)}>mobile profile</button>
       <button type="button" className={'device-toggle'+(round?' active':'')} aria-pressed={round} onClick={()=>setRound(true)}>circle crop</button>
     </div>}
@@ -105,20 +105,20 @@ function CropEditor({ preset, active }) {
       </div>
       <figcaption aria-live="polite">
         <div>{source === demo ? 'original demo image' : 'original image · ' + source.name} · {source.width} × {source.height} px</div>
-        <div>{name.toLowerCase()} download · {width} × {height} px</div>
+        <div>{name} download · {width} × {height} px</div>
       </figcaption>
     </figure>
-    {label === 'avatar' && !round && <p className="form-hint">Spotify may crop this photo differently depending on the phone’s screen.</p>}
-    <p className="form-hint">Drag the photo to frame it. Zoom in for a tighter crop.</p>
+    {label === 'avatar' && !round && <p className="form-hint">spotify may crop this photo differently depending on the phone’s screen.</p>}
+    <p className="form-hint">drag the photo to frame it. zoom in for a tighter crop.</p>
     <label className="form-label">zoom · {zoom.toFixed(1)}×<input type="range" min="1" max="3" step="0.1" value={zoom} onChange={e=>setZoom(Number(e.target.value))}/></label>
-    <details><summary>fine positioning</summary>
+    <details><summary>move crop with sliders</summary>
     {horizontal && <label className="form-label">move crop left or right<input type="range" min="0" max="100" value={x} onChange={e=>setX(Number(e.target.value))}/></label>}
     {vertical && <label className="form-label">move crop up or down<input type="range" min="0" max="100" value={y} onChange={e=>setY(Number(e.target.value))}/></label>}
-    {!horizontal && !vertical && <p>The whole image fits. Zoom in to reposition it.</p>}
+    {!horizontal && !vertical && <p>the whole image fits. zoom in to reposition it.</p>}
     </details>
     <button type="button" className="copy-link-btn" onClick={()=>{setZoom(1);setX(50);setY(50);}}>reset crop</button>
-    <p>{enlarged ? 'This crop needs enlarging and may look soft.' : 'This image is large enough for the export.'} {label === 'avatar' && 'The file saves as a square.'}</p>
-    <button className="download-btn" type="button" disabled={Boolean(file) && source === demo} onClick={exportCrop}>download {name.toLowerCase()}</button>
+    <p>{enlarged ? 'this crop needs enlarging and may look soft.' : 'this image is large enough for the export.'} {label === 'avatar' && 'the file saves as a square.'}</p>
+    <button className="download-btn" type="button" disabled={Boolean(file) && source === demo} onClick={exportCrop}>download {name}</button>
   </div>;
 }
 
@@ -126,11 +126,11 @@ export default function ArtworkChecker() {
   const [selected,setSelected] = useState('banner');
   return <section className="checker" id="artwork-checker" aria-labelledby="checker-title">
     <h2 id="checker-title">banner and profile picture maker</h2>
-    <div className="device-selector" role="group" aria-label="Choose what to make">
-      {presets.map(preset => <button key={preset.label} className={selected === preset.label ? 'device-toggle active' : 'device-toggle'} type="button" aria-pressed={selected === preset.label} onClick={()=>setSelected(preset.label)}>{preset.name.toLowerCase()}</button>)}
+    <div className="device-selector" role="group" aria-label="choose what to make">
+      {presets.map(preset => <button key={preset.label} className={selected === preset.label ? 'device-toggle active' : 'device-toggle'} type="button" aria-pressed={selected === preset.label} onClick={()=>setSelected(preset.label)}>{preset.name}</button>)}
     </div>
     {presets.map(preset => <CropEditor key={preset.label} preset={preset} active={selected === preset.label}/>)}
-    <details><summary>Where does Spotify show these images?</summary><p>The phone app shows your profile picture at the top of your artist page. The desktop app and web player show your banner there. Spotify can also show that banner on a smart TV while your music plays. <a href={placements}>Spotify’s device guide</a></p></details>
-    <a href="/guides/artwork-crops">Crop examples and image requirements</a>
+    <details><summary>where does spotify show these images?</summary><p>the phone app shows your profile picture at the top of your artist page. the desktop app and web player show your banner there. spotify can also show that banner on a smart tv while your music plays. <a href={placements}>spotify’s device guide</a></p></details>
+    <a href="/guides/artwork-crops">crop examples and image requirements</a>
   </section>;
 }
