@@ -39,7 +39,15 @@
       "dest": "/api/$1"
     },
     {
-      "src": "/(.*)",
+      "src": "/(maker|privacy|legal|guides/artwork-crops)/?",
+      "dest": "/client/$1/index.html"
+    },
+    {
+      "src": "/(robots\\.txt|favicon\\.png|icon-192\\.png|icon-512\\.png)",
+      "dest": "/client/$1"
+    },
+    {
+      "src": "/",
       "dest": "/client/index.html"
     }
   ]

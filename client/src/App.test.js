@@ -6,13 +6,14 @@ const result={success:true,data:{title:'Example album',type:'album',url:`https:/
 beforeEach(()=>{localStorage.clear();jest.restoreAllMocks();config.features.artistViewSelector=false;});
 afterEach(()=>{config.features.artistViewSelector=false;});
 test('theme preference persists through the legal page',()=>{
-  localStorage.setItem('theme','dark');render(<App/>);
+  localStorage.setItem('theme','dark');const {unmount}=render(<App/>);
   fireEvent.click(screen.getByRole('button',{name:'Switch to light mode'}));
   expect(localStorage.getItem('theme')).toBe('light');
-  fireEvent.click(screen.getByRole('button',{name:'legal'}));
+  expect(screen.getByRole('link',{name:'legal'})).toHaveAttribute('href','/legal');
+  unmount(); render(<App page="/legal"/>);
   expect(screen.getByRole('heading',{name:'legal & disclaimer'})).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button',{name:/back to site/}));
-  expect(screen.getByLabelText('spotify link')).toBeInTheDocument();
+  expect(screen.getByRole('link',{name:/back to site/})).toHaveAttribute('href','/');
+  expect(screen.getByRole('button',{name:'Switch to dark mode'})).toBeInTheDocument();
 });
 test('disabled artist view selector uses desktop and never displays mobile',async()=>{
   global.fetch=jest.fn().mockResolvedValue({json:async()=>result});render(<App/>);

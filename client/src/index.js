@@ -5,7 +5,7 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 
 const container = document.getElementById('root');
-const app = <React.StrictMode><App /></React.StrictMode>;
+const app = <React.StrictMode><App page={window.location.pathname.replace(/\/$/, '') || '/'} /></React.StrictMode>;
 if (container.dataset.prerendered === 'true') {
   ReactDOM.hydrateRoot(container, app);
 } else {

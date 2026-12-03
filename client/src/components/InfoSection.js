@@ -51,30 +51,7 @@ function InfoSection() {
       </section>
       <section className="guide-section" aria-labelledby="example-title">
         <h2 id="example-title">reading an artwork result</h2>
-        <p className="info-content">these Taylor Swift reference images show why a profile photo
-          and a banner are separate downloads. the profile photo was checked on 25 September 2026;
-          the banner is an earlier example from this project. they are not a live preview of her current page.</p>
-        <figure className="artwork-example">
-          <img src="/examples/taylor-swift-profile.jpg" width="640" height="640" loading="lazy"
-            alt="Taylor Swift seated beside a piano, with the square composition preserved" />
-          <figcaption><strong>profile photo · 640 × 640 pixels</strong>
-            <p>the downloaded image is square. a circular avatar hides its corners; saving the
-              underlying file preserves those parts of the photo. displaying it larger does not add detail.</p>
-          </figcaption>
-        </figure>
-        <figure className="artwork-example artwork-example-wide">
-          <img src="/examples/taylor-swift-banner.jpg" width="1493" height="640" loading="lazy"
-            alt="Earlier Taylor Swift artist banner, a wide monochrome photograph" />
-          <figcaption><strong>artist banner · 1493 × 640 pixels</strong>
-            <p>this file is wider than the profile photo and uses a different photograph.
-              its shape is about 2.33:1, not 16:9. keep its proportions when resizing; forcing it
-              into a square would require cropping or stretching.</p>
-          </figcaption>
-        </figure>
-        <p className="example-sources">sources: <a href="https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02" target="_blank" rel="noopener noreferrer">Taylor Swift on Spotify</a>,{' '}
-          <a href="https://i.scdn.co/image/ab6761610000e5eb12184bdd29403de54cb9d9c7" target="_blank" rel="noopener noreferrer">profile image</a>,{' '}
-          <a href="https://image-cdn-ak.spotifycdn.com/image/ab67618600000194632d765bdc111e40acbfab19" target="_blank" rel="noopener noreferrer">earlier banner image</a>.
-          images belong to their respective rights holders; downloading them does not grant permission to republish them.</p>
+        <p className="info-content">Compare the measured dimensions on each preview. Our <a href="/guides/artwork-crops">illustrated crop guide</a> shows how a square avatar and wide banner frame an original image.</p>
         <h3 className="guide-subtitle">when the result looks different</h3>
         <ul className="info-content">
           <li><strong>one photo, no banner:</strong> there may be no separate banner exposed,

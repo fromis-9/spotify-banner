@@ -23,12 +23,23 @@ const App = require('../src/App').default;
 const file = path.resolve(__dirname, '../build/index.html');
 const template = fs.readFileSync(file, 'utf8');
 assert.ok(template.includes('<div id="root"></div>'), 'Expected empty build root');
-const markup = renderToString(React.createElement(App));
-const html = template.replace('<div id="root"></div>', () => `<div id="root" data-prerendered="true">${markup}</div>`);
-for (const text of ['how to get your image', 'reading an artwork result', 'questions &amp; troubleshooting', '640 × 640', '1493 × 640']) {
-  assert.ok(html.includes(text), `Missing initial HTML content: ${text}`);
+const pages = [
+  ['/', 'spotifybanner | Spotify banners and cover artwork', 'get artwork'],
+  ['/maker', 'banner and profile picture maker | spotifybanner', 'banner and profile picture maker'],
+  ['/privacy', 'Privacy | spotifybanner', 'privacy questions'],
+  ['/legal', 'Legal and image permissions | spotifybanner', 'image permissions'],
+  ['/guides/artwork-crops', 'Framing artwork for a banner and avatar | spotifybanner', 'Start with the square']
+];
+for (const [page, title, expected] of pages) {
+  const markup = renderToString(React.createElement(App, { page }));
+  const html = template.replace('<div id="root"></div>', () => `<div id="root" data-prerendered="true">${markup}</div>`)
+    .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
+    .replace('</head>', `<link rel="canonical" href="https://spotifybanner.com${page}"/></head>`);
+  assert.ok(html.includes(expected), `Missing content for ${page}`);
+  assert.ok(!html.includes('pagead/js/adsbygoogle.js'));
+  assert.ok(html.includes('google-adsense-account'));
+  const destination = path.join(path.dirname(file), page, 'index.html');
+  fs.mkdirSync(path.dirname(destination), {recursive:true});
+  fs.writeFileSync(destination, html);
 }
-assert.ok(!html.includes('pagead/js/adsbygoogle.js'), 'Automatic ad loading must stay disabled');
-assert.ok(html.includes('google-adsense-account'), 'Keep AdSense account verification');
-fs.writeFileSync(file, html);
-console.log('Prerender verified: guide, examples, and form are present in initial HTML; no ad loader.');
+console.log('Verified initial HTML for the checker, guide, privacy, and legal pages.');

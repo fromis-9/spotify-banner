@@ -2,13 +2,11 @@ import React from 'react';
 import './Legal.css';
 import { PrivacyDetails } from './Privacy';
 
-function Legal({ onBack }) {
+function Legal() {
   return (
     <div className="legal-page">
       <div className="legal-content">
-        <button className="back-button" onClick={onBack}>
-          ← back to site
-        </button>
+        <a className="back-button" href="/">← back to site</a>
         <h1>legal & disclaimer</h1>
         
         <section>
@@ -43,12 +41,9 @@ function Legal({ onBack }) {
         </section>
 
         <section>
-          <h2>fair use</h2>
-          <p>
-            the extraction of publicly available images for personal use may be considered 
-            fair use under copyright law. users are responsible for ensuring their use 
-            complies with applicable copyright laws.
-          </p>
+          <h2>image permissions</h2>
+          <p>Check with the photographer, artist, or label before publishing artwork.
+            If you hold rights to an image and want to report it, email <a href="mailto:me@c-o.dev">me@c-o.dev</a> with the source link and the image concerned.</p>
         </section>
       </div>
     </div>

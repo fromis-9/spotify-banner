@@ -4,6 +4,7 @@ import './Legal.css';
 export function PrivacyDetails() {
   return (
     <>
+      <p>the artwork crop checker opens your selected file locally in your browser. its crop previews and PNG exports are created on your device.</p>
       <p>submitted spotify links and extraction results are temporarily cached to avoid
         repeated requests. downloaded images are temporarily stored on our server and
         normally removed after 24 hours. your theme preference is stored in your browser.
@@ -17,11 +18,11 @@ export function PrivacyDetails() {
   );
 }
 
-export default function Privacy({ onBack }) {
+export default function Privacy() {
   return (
     <div className="legal-page">
       <div className="legal-content">
-        <button className="back-button" onClick={onBack}>← back to site</button>
+        <a className="back-button" href="/">← back to site</a>
         <h1>privacy</h1>
         <PrivacyDetails />
       </div>
